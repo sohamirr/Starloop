@@ -1,3 +1,4 @@
+import { google } from '@ai-sdk/google'
 import { generateText, Output, type ModelMessage } from 'ai'
 import { z } from 'zod'
 import { fetchLinkContent } from '@/lib/fetch-link'
@@ -7,7 +8,7 @@ import { looksLikeXva, parseXva } from '@/lib/xva'
 
 export const maxDuration = 60
 
-const MODEL = 'google/gemini-3.5-flash'
+const MODEL = google('gemini-3.5-flash-lite')
 const MAX_IMAGE_CHARS = 8_000_000
 
 const requestSchema = z.discriminatedUnion('mode', [
