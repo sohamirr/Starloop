@@ -1,0 +1,99 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback', ui-monospace, monospace;
+
+  --color-mint: var(--mint);
+  --color-cyan: var(--cyan);
+  --color-pink: var(--pink);
+  --color-surface: var(--surface);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  color-scheme: dark;
+  --background: #181825;
+  --foreground: #f1f0fa;
+  --card: #1e1e2e;
+  --card-foreground: #f1f0fa;
+  --surface: #262638;
+  --popover: #1e1e2e;
+  --popover-foreground: #f1f0fa;
+  --primary: #bd93f9;
+  --primary-foreground: #181825;
+  --secondary: #262638;
+  --secondary-foreground: #f1f0fa;
+  --muted: #262638;
+  --muted-foreground: #a3a3c2;
+  --accent: #2c2c42;
+  --accent-foreground: #f1f0fa;
+  --destructive: #ff5555;
+  --border: rgb(255 255 255 / 0.08);
+  --input: rgb(255 255 255 / 0.12);
+  --ring: #bd93f9;
+  --pink: #ff79c6;
+  --mint: #50fa7b;
+  --cyan: #8be9fd;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+@media print {
+  @page {
+    margin: 16mm;
+  }
+  body * {
+    visibility: hidden;
+  }
+  #pattern-card,
+  #pattern-card * {
+    visibility: visible;
+    color: #111 !important;
+    background: transparent !important;
+    border-color: #ccc !important;
+    box-shadow: none !important;
+  }
+  #pattern-card {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+  }
+}
