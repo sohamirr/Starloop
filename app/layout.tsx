@@ -13,9 +13,9 @@ export const metadata: Metadata = {
     'Decode crochet text, XVA shorthand, YouTube links, and chart screenshots into US stitch notation, and turn any image into a tapestry crochet color grid.',
   generator: 'v0.app',
   icons: {
-    icon: '/starloop.png',
-    apple: '/starloop.png',
-  },
+  icon: '/starloop.png?v=2',
+  apple: '/starloop.png?v=2',
+},
 }
 
 export const viewport: Viewport = {
